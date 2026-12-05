@@ -1,0 +1,5 @@
+numpy
+psutil
+py-cpuinfo
+# optional, only for tests/check_inspect.py (compares against the reference reader):
+# gguf>=0.10

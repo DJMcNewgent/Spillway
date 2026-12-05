@@ -1,0 +1,8 @@
+{%- set ns = namespace(sys='') -%}
+{{- bos_token -}}
+{%- for m in messages -%}
+{%- if m['role'] == 'system' -%}{%- set ns.sys = m['content'] + '\n\n' -%}
+{%- elif m['role'] == 'user' -%}{{- '[INST] ' + ns.sys + m['content'] + '[/INST]' -}}{%- set ns.sys = '' -%}
+{%- elif m['role'] == 'assistant' -%}{{- ' ' + m['content'] + eos_token -}}
+{%- endif -%}
+{%- endfor -%}

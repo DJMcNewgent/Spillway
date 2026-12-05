@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+venv/
+.venv/
+
+# what Spillway writes on each machine
+/cache/
+/logs/
+/profiles/
+/spillway.json
+
+# downloaded llama.cpp builds and third party sources
+/llama.cpp/
+/llama.cpp-cuda/
+/dev/
+
+# build outputs of the native engines
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.pdb
+*.log
+*.done
+/engine/backup_m3/
+
+# development history that is specific to the author's PC: one time patch scripts, experiments,
+# a model merge side project
+/merge/
+/run_checks.bat
+/tools/patch_*.py
+/tools/engine_patches_m4/
+/tools/exp.py
+/tools/exp2.py
+/tools/exp3.py
+/tools/diag.py
+/tools/lmtest.py
+/tools/fit_baseline.py
+/tools/save_best.py
+/tools/save_fle.py
+/tools/save_prof.py
+/tools/spec_test.py
+/tools/tmpl_scan.py
+/tools/fle_dbg.bat
+/tools/vjs_run.bat
+/tools/audit_8gb.bat
+/tools/audit_chain.bat
+/tools/dense_tune_8gb.bat
+
+# profiler captures and one time repository preparation
+*.sqlite
+*.nsys-rep
+*_trace.csv
+*.qdstrm
+/tools/prepare_repo.py
+

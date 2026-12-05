@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spillway"
+version = "0.5.0"           # keep in step with spillway/__init__.py
+description = "Run any GGUF model with the fastest settings for your machine, found automatically."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["psutil", "py-cpuinfo"]
+
+[project.optional-dependencies]
+native = ["numpy"]          # only the native CUDA engine needs it
+
+[project.scripts]
+spillway = "spillway.cli:main"
+
+[tool.setuptools]
+packages = ["spillway", "spillway.native"]
+
+[tool.setuptools.package-data]
+spillway = ["templates/*.jinja"]
