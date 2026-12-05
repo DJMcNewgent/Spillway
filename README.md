@@ -92,11 +92,11 @@ Threadripper, so an ordinary PC will be slower, most of all without a GPU.
 | Kind of model | One 8 GB card | One 12 GB card | No GPU |
 |---|---|---|---|
 | Up to 6 GB | 106 to 163 | 120 to 167 | 14 to 30 |
-| Sparse, 16 to 20 GB (Gemma 4 26B, Qwen3.6 35B) | 53 to 61 | 62 to 125 | 21 to 39 |
-| Dense, 14 to 17 GB | 5 to 15 | 7 to 23 | about 5 |
+| Sparse, 16 to 20 GB (Gemma 4 26B, Qwen3.6 35B) | 53 to 61 | 62 to 125 | 18 to 39 |
+| Dense, 14 to 17 GB | 5 to 14 | 8 to 20 | 4 to 9 |
 
 Sparse models stay usable on small hardware. Dense models that do not fit the card are limited by how fast RAM can
-be read, and a built in draft head roughly doubles them (7 to 15 tok/s in the one case measured).
+be read; where the file has a built in draft head, Spillway finds it in the first run and that roughly doubles the
 
 ## Known limits
 

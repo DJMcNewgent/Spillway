@@ -182,6 +182,7 @@ class Tuner:
     def stage0(self) -> None:
         scale = self.base_opts.vram_scale
         lm = self.base_opts.load_mode
+        tries = 0
         for _ in range(6):
             p, o = self._plan(vram_scale=scale, load_mode=lm)
             print(f"Planner: {p.strategy}, ctx {p.settings['ctx']}, KV {p.settings['ctk']}, "
@@ -189,7 +190,12 @@ class Tuner:
             if self._measure("planner", o, p.settings):
                 self.base_opts.vram_scale = scale
                 self.base_opts.load_mode = lm
+                if tries:                       # retries are not the user's measuring time: restart the time box
+                    self.t_start = time.time()
                 return
+            tries += 1
+            if not self.base_opts.ctx:          # a looser retry must not come back with a longer context
+                self.base_opts.ctx = p.settings["ctx"]
             if self.last_error != "out of memory" and p.settings.get("moe_cache_mib") \
                     and self.base_opts.expert_mode != "static":
                 self.base_opts.expert_mode = "static"      # the expert cache was refused: place experts fixed instead
