@@ -11,7 +11,8 @@ part of the model goes, measures a few variants once, remembers the winner, and 
 No flags, no tuning, no testing on your side.
 
 **Status: experimental, version 0.5.** Developed and tested on one Windows PC with NVIDIA cards. Smaller PCs were
-tested by simulation on that machine (see below). Linux and macOS paths exist in the code and have not been tested.
+tested by simulation on that machine (see below). On Linux (Ubuntu 22.04 under WSL) the install, hardware detection,
+planner and its tests work; serving has not been run there. macOS is untested.
 
 ## What it does by itself
 
@@ -40,8 +41,11 @@ tested by simulation on that machine (see below). Linux and macOS paths exist in
   Qwen3.5/3.6 MoE, Gemma 4 26B A4B, Nemotron 3.5 Bolt, and an experimental one for Qwen3.8 Flash Next. They are used
   only when the model fits on one GPU, the GPU family has been tested, and a first use self check passes (the model
   is loaded in a child process and asked a question with a known answer). Otherwise llama.cpp serves, and a line
-  says why. The native engines must be built from this folder (`engine\build.bat`, `engine\g4_build.bat`,
-  `engine\nemo_build.bat`; CUDA 12.x and the Visual Studio build tools) and are not part of the pip package.
+  says why. The engines are separate from the pip package. Either build them in this folder (`engine\build.bat`,
+  `engine\g4_build.bat`, `engine\nemo_build.bat`; CUDA 12.x and the Visual Studio build tools), or install prebuilt
+  ones: `spillway engines install spillway-engines-0.5.0-win-cuda12.zip` (attached to the release; Windows, built
+  and tested on RTX 30 and 40 series cards). `spillway engines` shows what is found, `spillway engines pack` makes
+  the zip from a build. Prebuilt engines use the CUDA runtime that comes with the llama.cpp CUDA build.
 
 `--backend native` or `--backend llama` forces one.
 
@@ -54,7 +58,8 @@ spillway run D:\models\model.gguf
 
 Installed this way, Spillway keeps settings, profiles and the downloaded llama.cpp in `%LOCALAPPDATA%\Spillway`
 (`SPILLWAY_HOME` overrides). Run from this folder instead (`spillway.bat ...`) and everything stays here.
-Needs Python 3.10 or newer; `psutil` and `py-cpuinfo` are installed with it. The native engines also need `numpy`.
+Needs Python 3.10 or newer; `psutil` and `py-cpuinfo` are installed with it. For the native engines install the
+extra as well: `pip install ".[native]"` (numpy, regex, jinja2). Without them llama.cpp serves and a line says so.
 
 ## Commands
 
@@ -102,7 +107,7 @@ be read; where the file has a built in draft head, Spillway finds it in the firs
 
 * Tested on one machine. The small PC results are simulations of memory limits, not real small PCs.
 * The first run of a model on llama.cpp spends about 3 minutes measuring.
-* Native engines: Windows, NVIDIA RTX 30 and 40 series only, built from source, one model per process, native
+* Native engines: Windows, NVIDIA RTX 30 and 40 series only, one model per process, native
   context limited by one card (longer prompts and images switch to llama.cpp inside the server).
 * Scripts in `tests\` and `tools\` look for models under `SPILLWAY_MODELS` (default `C:\AI\MODELS`) and name the
   author's model files. Set the variable or pass your own path.

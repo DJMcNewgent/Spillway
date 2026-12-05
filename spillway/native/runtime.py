@@ -104,7 +104,8 @@ class Model:
         if os.environ.get("SPILLWAY_STORE", "1") == "0":
             return
         try:
-            root = Path(os.environ.get("SPILLWAY_CACHE") or Path(__file__).resolve().parents[2] / "cache")
+            from . import libs
+            root = libs.cache_dir()
             d = root / "drafts"
             d.mkdir(parents=True, exist_ok=True)
             p = d / f"{Path(self.path).stem}.{os.path.getsize(self.path)}.i32"

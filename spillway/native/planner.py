@@ -96,7 +96,8 @@ def native_support(m) -> str | None:
     bad = sorted({t[0] for n, t in m.tensors.items() if in_main(n)} - NATIVE_TYPES)
     if bad:
         return f"tensor types {bad} not in the native kernels yet (F32, Q8_0, Q4_K, Q6_K are)"
-    lib = ROOT / "engine" / ("spillway_engine.dll" if sys.platform == "win32" else "libspillway_engine.so")
+    from . import libs
+    lib = libs.path("spillway_engine")
     if not lib.exists():
         return "native engine library not built (run engine/build.bat)"
     return None
@@ -121,7 +122,8 @@ Q4_SLOT_MIB = 3072000 / 2 ** 20      # one expert in the cache (N4 format)
 
 def choose_q4(m, model: str, ctx: int, gpu: int | None, backend: str | None) -> Choice:
     """Qwen3.8 Flash Next: 48 layers split across up to two GPUs, experts cached per GPU and refilled from locked RAM."""
-    lib = ROOT / "engine" / "spillway_q4.dll"
+    from . import libs
+    lib = libs.path("spillway_q4")
     if backend is None and os.environ.get("SPILLWAY_Q4_NATIVE") != "1":
         # measured 2026-11-23 on the same prompts: llama.cpp with the DFlash2 drafter is faster than the native engine on
         # this model in every case (new text 85 vs 51 tok/s, long prompts 361 vs 82 tok/s), so it stays the default
@@ -189,7 +191,8 @@ def choose_g4(m, model: str, ctx: int, gpu: int | None, backend: str | None) -> 
     """Gemma 4 with experts on one GPU. The default since 2026-12-03: ahead of tuned llama.cpp on short requests and on
     24k and 57k token prompts, with reasoning, tools and structured output. Requests with images are handed to
     llama.cpp by the server. SPILLWAY_G4_NATIVE=0 or --backend llama keeps llama.cpp."""
-    lib = ROOT / "engine" / ("spillway_g4.dll" if sys.platform == "win32" else "libspillway_g4.so")
+    from . import libs
+    lib = libs.path("spillway_g4")
     why_not = g4_support(m)
     if not why_not and not lib.exists():
         why_not = "engine\\spillway_g4.dll is not built (run engine\\g4_build.bat)"
@@ -236,7 +239,8 @@ def choose_nemo(m, model: str, ctx: int, gpu: int | None, backend: str | None) -
     """Nemotron 3.5 Bolt (nemotron_h_moe) on one GPU, with the drafter file beside the model when there is one.
     SPILLWAY_NEMO_NATIVE=1 or --backend native selects it; llama.cpp stays the default until the native engine is
     ahead on the same requests."""
-    lib = ROOT / "engine" / ("spillway_nemo.dll" if sys.platform == "win32" else "libspillway_nemo.so")
+    from . import libs
+    lib = libs.path("spillway_nemo")
     why_not = nemo_support(m)
     if not why_not and not lib.exists():
         why_not = "engine\\spillway_nemo.dll is not built (run engine\\nemo_build.bat)"

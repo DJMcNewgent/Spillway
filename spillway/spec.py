@@ -142,6 +142,8 @@ def find_candidates(model: ModelInfo, extra_dirs: list[str] | None = None) -> di
             mtp_heads.append({"path": path, "size": size, "name": meta.get("name", Path(path).name),
                               "assistant": True})
             continue
+        if meta.get("arch") == "dflash" or str(meta.get("arch") or "").endswith("-assistant"):
+            continue        # a drafter or head built for another model cannot draft on its own (it only fails to load)
         tok_ok = bool(target.get("tok_hash")) and meta.get("tok_hash") == target["tok_hash"]
         head_shape_ok = (meta.get("arch") == model.arch and meta.get("nextn", 0) > 0
                          and meta.get("block_count", 0) - meta.get("nextn", 0) == model.n_layer)

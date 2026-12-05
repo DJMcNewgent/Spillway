@@ -11,7 +11,8 @@ that behaviour is tested. `llama-backend.md` and `native-engine.md` are older an
 * the architecture and the weight types in the file are ones an engine supports (Qwen3.5/3.6 MoE, Gemma 4 26B A4B,
   Nemotron 3.5 Bolt in its 24GB packing, Qwen3.8 Flash Next experimentally);
 * the model fits on one GPU with room for its buffers;
-* the engine has been built on this machine (`engine\*_build.bat`);
+* the engine library is present: built on this machine (`engine\*_build.bat`) or installed from the prebuilt zip
+  (`spillway engines install`), and the Python packages of the `native` extra are installed;
 * the safety net agrees (`spillway/native/selfcheck.py`): the GPU family is one the engines were tested on, and on
   first use a child process loads the model and answers a question with a known answer. The result is remembered per
   model file, GPU and engine build in `cache/native_state.json`.

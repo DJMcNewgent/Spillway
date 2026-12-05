@@ -24,12 +24,14 @@ TESTED_GPU = re.compile(r"RTX\s*(30|40)\d\d|RTX\s*A[2-6]\d00|RTX\s*\d000\s*Ada|\
 
 
 def _state_file() -> Path:
-    return Path(os.environ.get("SPILLWAY_CACHE") or ROOT / "cache") / "native_state.json"
+    from . import libs
+    return libs.cache_dir() / "native_state.json"
 
 
 def _key(model: str, gpu_name: str) -> str:
     mp = Path(model)
-    libs = sorted((ROOT / "engine").glob("spillway_*.dll")) + sorted((ROOT / "engine").glob("libspillway_*.so"))
+    from . import libs as _libs
+    libs = _libs.all_libs()
     build = max((int(p.stat().st_mtime) for p in libs), default=0)
     return f"{mp.resolve()}|{mp.stat().st_size}|{int(mp.stat().st_mtime)}|{gpu_name}|{build}"
 
@@ -66,6 +68,11 @@ def ensure(model: str, gpu: int | None, gpu_name: str, quiet: bool = False) -> t
     """(True, "") when the native engine may serve this model on this GPU, else (False, reason in plain words)."""
     if os.environ.get("SPILLWAY_NATIVE_CHECK", "1") == "0":
         return True, ""
+    import importlib.util
+    missing = [n for n in ("numpy", "regex", "jinja2") if importlib.util.find_spec(n) is None]
+    if missing:          # not a verdict on the engine: nothing is remembered, installing the packages is enough
+        return False, ("the native engine needs the Python packages " + ", ".join(missing)
+                       + ' (pip install "spillway[native]")')
     if not TESTED_GPU.search(gpu_name or ""):
         return False, f"the native engine is built for RTX 30 and 40 series cards, not {gpu_name or 'this GPU'}"
     try:

@@ -14,10 +14,11 @@ TOKEN_CB = C.CFUNCTYPE(C.c_int, C.c_int, C.c_void_p)
 def _lib_path(kind: str = "q36") -> Path:
     base = {"q4": "spillway_q4", "g4": "spillway_g4", "nemo": "spillway_nemo"}.get(kind, "spillway_engine")
     name = base + ".dll" if sys.platform == "win32" else "lib" + base + ".so"
-    for p in (ROOT / "engine" / name, Path(__file__).resolve().parent / name):
-        if p.exists():
-            return p
-    raise FileNotFoundError(f"{name} not found; run engine/build.bat first")
+    from . import libs
+    p = libs.path(base)
+    if p.exists():
+        return p
+    raise FileNotFoundError(f"{name} not found; build it (engine/*_build.bat) or run: spillway engines install <zip>")
 
 
 _libs = {}
@@ -28,8 +29,8 @@ def lib(kind: str = "q36"):
     if _lib is None:
         if kind in ("g4", "nemo") and sys.platform == "win32":
             # the Gemma 4 library needs cuBLAS; Python does not search PATH for a library's own dependencies
-            dirs = {os.path.join(os.environ.get("CUDA_PATH", ""), "bin")} | {d for d in os.environ.get("PATH", "").split(os.pathsep) if "cuda" in d.lower()}
-            for d in dirs:
+            from . import libs
+            for d in libs.cuda_dll_dirs():
                 if d and os.path.isdir(d):
                     try:
                         os.add_dll_directory(d)
@@ -107,9 +108,10 @@ class Engine:
         """Tensor manifest for the qwen4exp engine (type, shape, shard and offset of every tensor); written once."""
         import os
         import subprocess
-        out = Path(os.environ.get("SPILLWAY_CACHE") or ROOT / "cache") / "q4_manifest.txt"
+        from . import libs
+        out = libs.cache_dir() / "q4_manifest.txt"
         if not out.exists() or out.stat().st_mtime < Path(model_path).stat().st_mtime:
-            subprocess.run([sys.executable, str(ROOT / "tools" / "q4_manifest.py"), str(Path(model_path).parent), str(out)], check=True)
+            subprocess.run([sys.executable, "-m", "spillway.native.q4_manifest", str(Path(model_path).parent), str(out)], check=True)
         return out
 
     @staticmethod
@@ -117,10 +119,11 @@ class Engine:
         """Tensor manifest for the gemma4 engine; one per model file, rewritten when the file is newer."""
         import subprocess
         mp = Path(model_path)
-        out = Path(os.environ.get("SPILLWAY_CACHE") or ROOT / "cache") / f"g4_{mp.stem}.{mp.stat().st_size}.manifest.txt"
+        from . import libs
+        out = libs.cache_dir() / f"g4_{mp.stem}.{mp.stat().st_size}.manifest.txt"
         if not out.exists() or out.stat().st_mtime < mp.stat().st_mtime:
             out.parent.mkdir(parents=True, exist_ok=True)
-            subprocess.run([sys.executable, str(ROOT / "tools" / "g4_manifest.py"), str(mp), str(out)], check=True, stdout=subprocess.DEVNULL)
+            subprocess.run([sys.executable, "-m", "spillway.native.g4_manifest", str(mp), str(out)], check=True, stdout=subprocess.DEVNULL)
         return out
 
     @classmethod

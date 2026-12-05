@@ -353,6 +353,16 @@ def cmd_fetch(a):
         capabilities(server, refresh=True)
 
 
+def cmd_engines(a):
+    from .native import libs
+    if a.action == "list":
+        print(libs.status())
+        return
+    if not a.zip:
+        raise ValueError(f"spillway engines {a.action} needs a zip file name.")
+    print(libs.pack(a.zip) if a.action == "pack" else libs.install(a.zip))
+
+
 def cmd_config(a):
     cfg = load_config()
     if a.llama_dir:
@@ -488,6 +498,11 @@ def main(argv=None):
     p.add_argument("--llama-dir")
     p.add_argument("--add-model-dir", help="folder to search for draft / MTP models")
     p.set_defaults(f=cmd_config)
+
+    p = sub.add_parser("engines", help="native engines: show what is installed, pack built ones, install prebuilt ones")
+    p.add_argument("action", nargs="?", default="list", choices=["list", "pack", "install"])
+    p.add_argument("zip", nargs="?", help="zip file to write (pack) or to read (install)")
+    p.set_defaults(f=cmd_engines)
 
     extra: list[str] = []
     if "--" in argv:                       # everything after a bare -- goes straight to llama-server
