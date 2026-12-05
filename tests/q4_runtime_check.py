@@ -12,7 +12,7 @@ os.environ.setdefault("CUDA_DEVICE_ORDER", "PCI_BUS_ID")
 os.environ["SPILLWAY_STORE"] = "0"                     # the test adds to the store by hand
 from spillway.native.runtime import Model, Stats  # noqa: E402
 
-path = sorted(glob.glob(r"C:\AI\MODELS\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M\*.gguf"))[0]
+path = sorted(glob.glob((__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M\*.gguf")))[0]
 n_max = int(sys.argv[1]) if len(sys.argv) > 1 else 160
 t0 = time.time()
 m = Model(path)

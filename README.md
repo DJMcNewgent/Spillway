@@ -104,8 +104,8 @@ be read, and a built in draft head roughly doubles them (7 to 15 tok/s in the on
 * The first run of a model on llama.cpp spends about 3 minutes measuring.
 * Native engines: Windows, NVIDIA RTX 30 and 40 series only, built from source, one model per process, native
   context limited by one card (longer prompts and images switch to llama.cpp inside the server).
-* Many scripts in `tests\` and `tools\` take a model path and default to the author's model folder (`C:\AI\MODELS`).
-  Pass your own path.
+* Scripts in `tests\` and `tools\` look for models under `SPILLWAY_MODELS` (default `C:\AI\MODELS`) and name the
+  author's model files. Set the variable or pass your own path.
 
 ## Layout
 
@@ -116,7 +116,7 @@ be read, and a built in draft head roughly doubles them (7 to 15 tok/s in the on
 | `engine/` | Native engine sources (CUDA) and build scripts |
 | `tests/` | Checks against llama.cpp, planner tests, server and tool call checks |
 | `tools/` | Audit, benchmark and profiling scripts |
-| `docs/` | Longer write ups of both backends |
+| `docs/` | `automatic-settings.md` (how settings are chosen and tested) and older write ups of both backends |
 
 ## License
 

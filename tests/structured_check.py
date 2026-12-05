@@ -13,7 +13,7 @@ from spillway.native.grammar import Grammar  # noqa: E402
 from spillway.native.runtime import Model, Sampling, Stats  # noqa: E402
 from spillway.native.server import parse_tool_calls  # noqa: E402
 
-MODEL = sys.argv[1] if len(sys.argv) > 1 else r"C:\AI\MODELS\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf"
+MODEL = sys.argv[1] if len(sys.argv) > 1 else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf")
 SCHEMA = {"type": "object", "properties": {
     "company": {"type": "string"}, "invoice_number": {"type": "string"}, "date": {"type": "string"},
     "currency": {"enum": ["USD", "EUR", "GBP"]}, "total": {"type": "number"}, "paid": {"type": "boolean"},

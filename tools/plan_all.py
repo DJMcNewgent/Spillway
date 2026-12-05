@@ -3,7 +3,7 @@ Usage: py -3.13 tools\plan_all.py [models_root]   (writes logs\plan_all.log and 
 import subprocess, sys, time, re
 from pathlib import Path
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 else r"C:\AI\MODELS")
+root = Path(sys.argv[1] if len(sys.argv) > 1 else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS")))
 here = Path(__file__).resolve().parent.parent
 log = here / "logs" / "plan_all.log"
 done = here / "logs" / "plan_all.done"

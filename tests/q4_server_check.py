@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PORT = 8097
-path = sorted(glob.glob(r"C:\AI\MODELS\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M\*.gguf"))[0]
+path = sorted(glob.glob((__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M\*.gguf")))[0]
 log = open(ROOT / "logs" / "q4_server.log", "w")
 srv = subprocess.Popen([sys.executable, "-m", "spillway", "serve", path, "--backend", "native", "--port", str(PORT)], cwd=str(ROOT), stdout=log, stderr=subprocess.STDOUT)
 

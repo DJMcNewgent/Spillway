@@ -13,7 +13,7 @@ from spillway.native import gguf_meta  # noqa: E402
 from spillway.native.engine import Engine  # noqa: E402
 from spillway.native.tokenizer import Tokenizer  # noqa: E402
 
-MODEL = sys.argv[1] if len(sys.argv) > 1 else r"C:\AI\MODELS\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf"
+MODEL = sys.argv[1] if len(sys.argv) > 1 else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf")
 tok = Tokenizer(gguf_meta.read(MODEL, tensors=False))
 src = (Path(__file__).resolve().parent.parent / "spillway" / "native" / "server.py").read_text()
 text = "Here is a Python module:\n\n" + src + "\n\nQuestion: what does the _chat method return when stream is false? Answer:"

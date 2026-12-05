@@ -1,10 +1,11 @@
 @echo off
+if not defined SPILLWAY_MODELS set SPILLWAY_MODELS=C:\AI\MODELS
 rem usage: pf_probe.bat "values" [tokens,tokens] [VAR]   builds the exe, then times prefill (best of 6) for each value of VAR
 rem        the value "off" leaves VAR unset; set NOBUILD=1 to skip the build
 setlocal enabledelayedexpansion
 cd /d %~dp0\..
 set CUDA_DEVICE_ORDER=PCI_BUS_ID
-set M="C:\AI\MODELS\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf"
+set M="%SPILLWAY_MODELS%\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf"
 set N=%~2
 if "%N%"=="" set N=512
 set V=%3

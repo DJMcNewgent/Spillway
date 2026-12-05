@@ -5,7 +5,7 @@ import sys
 import gguf
 from gguf import GGUFReader, quants
 
-d = sys.argv[1] if len(sys.argv) > 1 else r"C:\AI\MODELS\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M"
+d = sys.argv[1] if len(sys.argv) > 1 else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M")
 print("gguf", getattr(gguf, "__version__", "?"), "quant classes:", sorted(k.name for k in quants._type_traits))
 try:
     import torch

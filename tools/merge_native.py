@@ -7,8 +7,8 @@ from pathlib import Path
 
 DST = Path(__file__).resolve().parent.parent
 SRC = DST.parent / "FastModelFramework"
-MODEL = r"C:\AI\MODELS\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf"
-OLD_MODEL = r"C:\AI\MODELS\lmstudio\lmstudio-community\Qwen3.6-35B-A3B-GGUF\Qwen3.6-35B-A3B-Q4_K_M.gguf"
+MODEL = (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf")
+OLD_MODEL = (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\lmstudio-community\Qwen3.6-35B-A3B-GGUF\Qwen3.6-35B-A3B-Q4_K_M.gguf")
 
 
 def code(s: str) -> str:

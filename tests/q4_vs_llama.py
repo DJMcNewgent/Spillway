@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 backend = sys.argv[1] if len(sys.argv) > 1 else "native"
 PORT = 8098 if backend == "native" else 8099
-path = sorted(glob.glob(r"C:\AI\MODELS\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M\*.gguf"))[0]
+path = sorted(glob.glob((__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M\*.gguf")))[0]
 cmd = [sys.executable, "-m", "spillway", "serve" if backend == "native" else "run", path, "--port", str(PORT)]
 cmd += ["--backend", "native" if backend == "native" else "llama"]
 log = open(ROOT / "logs" / f"q4_vs_{backend}_server.log", "w")

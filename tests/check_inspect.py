@@ -8,7 +8,7 @@ here = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(here))
 from spillway.model import inspect, inspect_reference  # noqa: E402
 
-root = Path(sys.argv[1] if len(sys.argv) > 1 else r"C:\AI\MODELS")
+root = Path(sys.argv[1] if len(sys.argv) > 1 else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS")))
 log, done = here / "logs" / "check_inspect.log", here / "logs" / "check_inspect.done"
 done.unlink(missing_ok=True)
 skip = re.compile(r"-0000[2-9]-of-")

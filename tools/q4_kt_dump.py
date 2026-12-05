@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from gguf import GGUFReader, quants
 
-d = r"C:\AI\MODELS\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M"
+d = (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M")
 out = Path(__file__).resolve().parent.parent / "logs" / "q4kt"
 out.mkdir(parents=True, exist_ok=True)
 T = {}

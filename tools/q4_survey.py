@@ -6,7 +6,7 @@ import sys
 
 from gguf import GGUFReader
 
-d = sys.argv[1] if len(sys.argv) > 1 else r"C:\AI\MODELS\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M"
+d = sys.argv[1] if len(sys.argv) > 1 else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M")
 fam = collections.Counter(); famn = collections.Counter(); layer = collections.Counter(); types = collections.defaultdict(collections.Counter)
 total = 0
 for i, path in enumerate(sorted(glob.glob(d + r"\*.gguf"))):

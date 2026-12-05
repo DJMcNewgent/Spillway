@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from spillway.native import gguf_meta  # noqa: E402
 from spillway.native.tokenizer import Tokenizer  # noqa: E402
 
-MODEL = sys.argv[1] if len(sys.argv) > 1 else r"C:\AI\MODELS\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf"
+MODEL = sys.argv[1] if len(sys.argv) > 1 else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf")
 EXE = os.environ.get("LLAMA_TOKENIZE", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                                    "llama.cpp-cuda", "llama-tokenize.exe"))
 CASES = [

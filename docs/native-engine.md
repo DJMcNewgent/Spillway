@@ -1,5 +1,8 @@
 # Spillway: the native engine
 
+> Written in November 2026. For what happens automatically today (backend choice, safety net, measuring, audits)
+> see `automatic-settings.md`. The native engine list here is incomplete: Gemma 4 26B and Nemotron 3.5 Bolt came later.
+
 How Spillway's own CUDA engine works and what it measures. (Written while the engine was still called Fast Model
 Framework; names are updated, the milestone history is kept.) Start with the README in the Spillway folder.
 

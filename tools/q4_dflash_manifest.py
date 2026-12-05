@@ -5,7 +5,7 @@ from pathlib import Path
 
 from gguf import GGUFReader
 
-src = sys.argv[1] if len(sys.argv) > 1 else r"C:\AI\MODELS\lmstudio\unsloth\Qwen3.8-Flash-Next-GGUF\UD-Q4_K_XL\dflash-Qwen3.8-Flash-Next-Q8_0.gguf"
+src = sys.argv[1] if len(sys.argv) > 1 else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\unsloth\Qwen3.8-Flash-Next-GGUF\UD-Q4_K_XL\dflash-Qwen3.8-Flash-Next-Q8_0.gguf")
 out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "cache" / "q4_dflash_manifest.txt"
 r = GGUFReader(src)
 lines = [f"F 0 {src}"]

@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-MODEL = r"C:\AI\MODELS\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M\Qwen3.8-Flash-Next-FLE-IQ3_M-00001-of-00002.gguf"
+MODEL = (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M\Qwen3.8-Flash-Next-FLE-IQ3_M-00001-of-00002.gguf")
 SERVER = str(ROOT / "llama.cpp-cuda" / "llama-server.exe")
 PORT = 8094
 

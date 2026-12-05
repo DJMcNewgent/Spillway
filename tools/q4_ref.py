@@ -15,7 +15,7 @@ from gguf import GGUFReader, quants
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-DIR = r"C:\AI\MODELS\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M"
+DIR = (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\sirfyyn\Qwen3.8-Flash-Next-FLE-GGUF\IQ3_M")
 E, HC, NL = 2560, 4, 48
 EPS = 1e-6
 PLE_LAYER, PLE_EOS = 1, 248044

@@ -8,7 +8,7 @@ os.environ.setdefault("CUDA_DEVICE_ORDER", "PCI_BUS_ID")
 from spillway.native import gguf_meta
 from spillway.native.engine import Engine
 from spillway.native.tokenizer import Tokenizer
-MODEL = r"C:\AI\MODELS\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf"
+MODEL = (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf")
 tok = Tokenizer(gguf_meta.read(MODEL, tensors=False))
 root = Path(__file__).resolve().parent.parent
 text = "".join(p.read_text(encoding="utf-8", errors="replace") for p in sorted((root / "spillway" / "native").glob("*.py")))

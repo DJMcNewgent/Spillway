@@ -11,7 +11,7 @@ def _opt(name, default=""):
 
 _vals = {sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a in ("--max-gib", "--only", "--tag")}
 args = [a for a in sys.argv[1:] if not a.startswith("--") and a not in _vals]
-root = Path(args[0] if args else r"C:\AI\MODELS")
+root = Path(args[0] if args else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS")))
 max_gib = float(_opt("--max-gib", "1e9"))
 only = _opt("--only").lower()
 tag = _opt("--tag", "all")            # separate result files per audit, e.g. --tag 8gb with SPILLWAY_SIM_VRAM_MB=8192

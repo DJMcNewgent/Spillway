@@ -1,5 +1,8 @@
 # Spillway
 
+> Written in November 2026. For what happens automatically today (backend choice, safety net, measuring, audits)
+> see `automatic-settings.md`. The native engine list here is incomplete: Gemma 4 26B and Nemotron 3.5 Bolt came later.
+
 Run models that are bigger than your VRAM, as fast as your hardware allows, with no hand tuning.
 
 Spillway reads **your model** (MoE or dense, every tensor's size, KV layout, built-in MTP heads) and

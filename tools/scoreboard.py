@@ -11,7 +11,7 @@ sys.path.insert(0, str(root))
 from spillway.bench import PROMPTS  # noqa: E402
 from spillway.llama import find_binary  # noqa: E402
 
-M = r"C:\AI\MODELS"
+M = (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS"))
 MODELS = [
     M + r"\lmstudio\unsloth\Qwen3-VL-8B-Instruct-GGUF\Qwen3-VL-8B-Instruct-Q4_K_S.gguf",
     M + r"\wan-ckpts\llm\gemma-4-E4B-it-heretic\gemma-4-E4B-it-heretic-Q4_K_M.gguf",

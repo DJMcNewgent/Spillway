@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 os.environ["SPILLWAY_CACHE"] = tempfile.mkdtemp(prefix="spw_store_")
 from spillway.native.runtime import Model, Sampling, Stats  # noqa: E402
 
-MODEL = sys.argv[1] if len(sys.argv) > 1 else r"C:\AI\MODELS\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf"
+MODEL = sys.argv[1] if len(sys.argv) > 1 else (__import__("os").environ.get("SPILLWAY_MODELS", r"C:\AI\MODELS") + r"\lmstudio\unsloth\Qwen3.6-35B-A3B-MTP-GGUF\Qwen3.6-35B-A3B-UD-Q4_K_S.gguf")
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 400
 SYS = "You are a coding assistant. Reply with one complete Python file in a code block and nothing else."
 T1 = "Write a script that reads sales.csv with columns date, region, units, price and prints total revenue per region, sorted high to low. Use argparse for the path and a main guard."
