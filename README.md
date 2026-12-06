@@ -193,8 +193,16 @@ untested ground.
 
 ## Who makes this
 
-Spillway is built and maintained by [CoreDrift](https://coredrift.io). Questions, results from your hardware and bug
-reports are welcome in the [issues](https://github.com/DJMcNewgent/Spillway/issues).
+Spillway is built and maintained by [CoreDrift](https://coredrift.io).
+
+CoreDrift makes rate intelligence software for freight brokers and carriers. Its products run AI models on
+hardware it controls, so that a customer's rates and documents stay with that customer and are never sent to an
+outside AI service. Getting good speed out of local models on ordinary hardware is a daily problem in that work,
+and Spillway is what grew out of solving it. It is released as open source because the problem is the same for
+anyone who runs models on their own machine, whatever they use them for.
+
+Questions, results from your hardware and bug reports are welcome in the
+[issues](https://github.com/DJMcNewgent/Spillway/issues).
 
 ## License
 
