@@ -8,6 +8,8 @@ version = "0.5.0"           # keep in step with spillway/__init__.py
 description = "Run any GGUF model with the fastest settings for your machine, found automatically."
 readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "CoreDrift LLC"}]
 dependencies = ["psutil", "py-cpuinfo"]
 
 [project.optional-dependencies]

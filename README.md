@@ -206,5 +206,5 @@ Questions, results from your hardware and bug reports are welcome in the
 
 ## License
 
-MIT. [llama.cpp](https://github.com/ggml-org/llama.cpp) is a separate project under its own MIT license; Spillway
+MIT, copyright CoreDrift LLC. [llama.cpp](https://github.com/ggml-org/llama.cpp) is a separate project under its own MIT license; Spillway
 downloads it and does not include or modify it.
