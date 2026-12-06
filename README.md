@@ -124,15 +124,48 @@ sentence explanation. The script is `tools\audit_all.py`.
 Speeds are from a single 220 token request per model. They show that the automatic choice is sane; they are not
 benchmarks.
 
-### Against llama.cpp on the same machine
+### Against stock llama.cpp, 15 models
 
-| Test | Spillway | llama.cpp |
-|---|---|---|
-| Qwen3.6 35B A3B, plain decoding | 230 tok/s (native) | 186 tok/s (stock settings) |
-| Same model, writing code, with its built in draft head | 437 tok/s (native) | 186 tok/s (stock settings) |
-| Nemotron 3.5 Bolt, three mixed requests end to end | 4.7 s (native) | 6.0 s (settings tuned by Spillway) |
+Eight of the most downloaded GGUF models on Hugging Face in December 2026, plus seven others, each run twice on
+the test PC with the same three requests (an explanation, new code, an edit of an existing file), greedy decoding:
 
-The native engines are only switched on for a model after they beat tuned llama.cpp on the same requests.
+* **Stock llama.cpp:** `llama-server -m MODEL`, no other settings. This is what most guides tell people to run.
+* **Spillway:** `spillway run MODEL`, no flags.
+
+| Model | Size | Stock llama.cpp | Spillway | Gain | Spillway backend |
+|---|---|---|---|---|---|
+| Qwen3 4B Q4_K_M | 2.3 GB | 217 | 245 | 1.13x | llama.cpp |
+| Nemotron 3.5 Bolt E4B Q4_K_XL | 4.7 GB | 134 | 171 | 1.28x | llama.cpp |
+| Gemma 4 E4B Q4_K_M | 5.0 GB | 143 | 169 | 1.18x | llama.cpp |
+| Ornith 1.5 9B Q4_K_M | 5.4 GB | 131 | 219 | 1.68x | llama.cpp |
+| Qwen3 8B Q6_K | 6.3 GB | 119 | 138 | 1.16x | llama.cpp |
+| Qwen3 14B Q4_K_M | 8.4 GB | 86 | 104 | 1.20x | llama.cpp |
+| gpt-oss 20b MXFP4 | 11.3 GB | 206 | 235 | 1.14x | llama.cpp |
+| LFM2.5 24B A2B Q4_K_XL | 13.9 GB | 236 | 282 | 1.20x | llama.cpp |
+| Qwen3.8 27B Q4_K_S | 14.3 GB | 49 | 120 | 2.47x | llama.cpp |
+| Gemma 4 26B A4B Q4_K_M | 15.6 GB | 144 | 219 | 1.52x | native |
+| Qwen3 Coder 30B A3B Q4_K_M | 17.3 GB | 175 | 257 | 1.46x | llama.cpp |
+| Gemma 4 31B Q4_K_M | 17.4 GB | 40 | 105 | 2.60x | llama.cpp |
+| Qwen3.6 35B A3B Q4_K_S | 19.9 GB | 148 | 325 | 2.19x | native |
+| Ornith 1.5 35B A3B Q4_K_M | 20.2 GB | 168 | 299 | 1.78x | native |
+| Nemotron 3.5 Bolt 74B A9B (24GB file) | 20.5 GB | 92 | 244 | 2.65x | native |
+
+Tokens per second over the three requests. Spillway was faster on all 15, by 13 percent to 2.65 times.
+
+How to read it:
+
+* Eleven of the fifteen ran on llama.cpp in both columns. There the gain comes only from Spillway's placement
+  and the settings it measured: which GPU, how the model is split, and whether a draft model or draft head pays.
+  The largest gains (Qwen3.8 27B, Gemma 4 31B) come from placement together with draft heads and draft models,
+  which stock llama.cpp does not turn on by itself.
+* Four ran on Spillway's native engines. Their cross request answer store was switched off for this test,
+  because the requests repeat and it would otherwise replay old answers at over 1,000 tok/s.
+* "Stock" means no settings. Someone who tunes llama.cpp by hand can close much of the gap on the llama.cpp rows;
+  doing that for you is the point of Spillway. Against llama.cpp with settings tuned by Spillway, the native
+  Nemotron engine finished three mixed requests in 4.7 s against 6.0 s.
+* One machine, one run per model. Repeated runs of the stock column varied by up to about 20 percent.
+
+The script is `tools\compare_stock.py`.
 
 ### Smaller PCs, simulated
 

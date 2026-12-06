@@ -60,3 +60,5 @@ venv/
 *.qdstrm
 /tools/prepare_repo.py
 
+/tools/bench_download.bat
+/tools/compare_chain.bat
