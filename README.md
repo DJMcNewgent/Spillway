@@ -2,6 +2,8 @@
 
 **Point it at a model file. It works out the fastest way to run it on your machine, by itself.**
 
+Built by [CoreDrift](https://coredrift.io).
+
 ```bat
 spillway run D:\models\model.gguf
 ```
@@ -188,6 +190,11 @@ untested ground.
 | `spillway/native/` | Native front end: engine binding, tokenizer, backend choice, self check, server |
 | `engine/` | Native engine sources (CUDA) and build scripts |
 | `tests/`, `tools/` | Checks against llama.cpp, planner tests, audit, benchmark and profiling scripts |
+
+## Who makes this
+
+Spillway is built and maintained by [CoreDrift](https://coredrift.io). Questions, results from your hardware and bug
+reports are welcome in the [issues](https://github.com/DJMcNewgent/Spillway/issues).
 
 ## License
 
