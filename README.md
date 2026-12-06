@@ -102,6 +102,7 @@ Threadripper, so an ordinary PC will be slower, most of all without a GPU.
 
 Sparse models stay usable on small hardware. Dense models that do not fit the card are limited by how fast RAM can
 be read; where the file has a built in draft head, Spillway finds it in the first run and that roughly doubles the
+speed (7 to 13 tok/s on the 8 GB card, 5 to 8 without a GPU). Single request numbers vary by about 15 percent.
 
 ## Known limits
 
